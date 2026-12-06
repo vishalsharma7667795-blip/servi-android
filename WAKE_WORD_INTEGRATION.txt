@@ -1,0 +1,13 @@
+WAKE PHRASE SERVICE ADDED
+
+WakeWordService.kt and the required foreground microphone service permissions/manifest entry are included.
+
+IMPORTANT: To enable it from the app UI, add a button in MainActivity that starts the service:
+    startForegroundService(Intent(this, WakeWordService::class.java))
+
+To stop it:
+    startService(Intent(this, WakeWordService::class.java).setAction(WakeWordService.ACTION_STOP))
+
+Call startForegroundService only while the app activity is visible and after RECORD_AUDIO permission is granted. On Android 13+, request POST_NOTIFICATIONS at runtime so the persistent listening notification is visible.
+
+This is a best-effort continuous Android SpeechRecognizer implementation, not an offline dedicated hotword engine. It is not guaranteed to keep listening indefinitely, may use network recognition depending on the device provider, and needs real-device battery/background testing. Do not advertise it as a tested production wake-word system until verified on the target phone.
