@@ -68,6 +68,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         root.addView(actionButton("Show voice command examples") {
             say("Try: Open YouTube. Search YouTube for cricket highlights. Open Instagram. Navigate to railway station. Open camera. Open settings.")
         })
+        UnavailableModePanel.addTo(this, root)
         setContentView(root)
         requestNeededPermissions()
     }
